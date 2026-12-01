@@ -27,7 +27,7 @@ Include what you can of:
 
 Each in-house application is developed against a target level of the
 [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)
-(ASVS). Proposed levels, to be validated by the CISO:
+(ASVS), as agreed with the CISO:
 
 | Repository | ASVS target level |
 |---|---|
@@ -40,7 +40,6 @@ Each in-house application is developed against a target level of the
 | OWL | L2 |
 | Travel | L2 |
 | OpenEnabel | L1 |
-| Redirect | L1 |
 
 L2 applies to applications whose users sign in to handle internal data; L1 to public websites that publish open
 information.
