@@ -39,8 +39,7 @@ Each in-house application is developed against a target level of the
 | Mandate | L2 |
 | OWL | L2 |
 | Travel | L2 |
-| InformationPortal | L1 |
-| OpenLegacy | L1 |
+| OpenEnabel | L1 |
 | Redirect | L1 |
 
 L2 applies to applications whose users sign in to handle internal data; L1 to public websites that publish open
