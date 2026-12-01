@@ -11,3 +11,4 @@ test:
 	YQ="$(YQ)" bash tests/upsun-dependencies.test.sh
 	bash tests/typesense.test.sh
 	bash tests/security-txt-sync.test.sh
+	bash tests/security-txt-check.test.sh

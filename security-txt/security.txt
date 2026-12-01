@@ -1,0 +1,26 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+# Enabel, the Belgian development agency: how to report a security weakness
+Contact: mailto:cyber@enabel.be
+Expires: 2027-11-19T23:00:00Z
+Encryption: https://www.enabel.be/.well-known/enabel-security-pgp.asc
+Encryption: openpgp4fpr:DCECB137A4929AD9CB5CACE865F0408C285E4B17
+Preferred-Languages: en, fr, nl
+Canonical: https://www.enabel.be/.well-known/security.txt
+Canonical: https://enabel.be/.well-known/security.txt
+Canonical: https://auth.enabel.be/.well-known/security.txt
+Canonical: https://eagle.enabel.be/.well-known/security.txt
+Canonical: https://eip.enabel.be/.well-known/security.txt
+Canonical: https://grant.enabel.be/.well-known/security.txt
+Canonical: https://impala.enabel.be/.well-known/security.txt
+Canonical: https://mandate.enabel.be/.well-known/security.txt
+Canonical: https://owl.enabel.be/.well-known/security.txt
+Canonical: https://travel.enabel.be/.well-known/security.txt
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQSUmaHFeCirp3dsp6eF76/WJM9b2QUCawBEIAAKCRCF76/WJM9b
+2SbzAQDvIrpQ/t1RBf/dEIFkKCk5BWF376M8xjO9Jc5UAvovRAEAqQPSwNHfR5T+
+Bz9rk469u6KKalH11LDL/K/Unzv1xA0=
+=SxsP
+-----END PGP SIGNATURE-----
