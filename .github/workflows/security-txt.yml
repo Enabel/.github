@@ -1,0 +1,92 @@
+# Weekly check that every application serves the signed security.txt kept in
+# security-txt/, and that it is not about to expire. Problems go to a single
+# issue in this repository, closed again once everything is back in order.
+# Only public URLs are read: the GITHUB_TOKEN is enough.
+name: security.txt
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - security-txt/**
+      - scripts/security-txt-check.sh
+      - .github/workflows/security-txt.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: security-txt
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Applications serving public/.well-known/security.txt. Add a new one here
+  # when its file is added.
+  SITES: >-
+    https://auth.enabel.be
+    https://eagle.enabel.be
+    https://eip.enabel.be
+    https://grant.enabel.be
+    https://impala.enabel.be
+    https://mandate.enabel.be
+    https://open.enabel.be
+    https://owl.enabel.be
+    https://travel.enabel.be
+  ISSUE_TITLE: "security.txt check failed"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the sites
+        id: check
+        run: |
+          set +e
+          # shellcheck disable=SC2086 # SITES is a space-separated list
+          bash scripts/security-txt-check.sh security-txt/security.txt security-txt/enabel-security-pgp.asc $SITES \
+            | tee report.txt
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >>"$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.check.outputs.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number,title \
+            -q ".[] | select(.title == env.ISSUE_TITLE) | .number" | head -n1)
+          if [ "$STATUS" = 0 ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" -c "Every site serves the reference security.txt again ($RUN_URL)."
+            fi
+            exit 0
+          fi
+          {
+            echo "The weekly check of \`security.txt\` found problems ($RUN_URL):"
+            echo
+            echo '```'
+            sed 's/^::error:://' report.txt
+            echo '```'
+            echo
+            echo "Renewal: put the re-signed file in \`security-txt/\`, then run \`scripts/security-txt-sync.sh\` (see README)."
+          } >body.md
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file body.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file body.md
+          fi
+          # Exit 1 when the check script itself failed to run (status 2), so it shows in Actions.
+          [ "$STATUS" != 2 ]

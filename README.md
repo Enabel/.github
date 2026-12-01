@@ -93,6 +93,28 @@ Callers use `@v1`.
   (`git tag -f v1 && git push -f origin v1`)
 - breaking change: `v2.0.0`; Renovate offers the upgrade in projects
 
+## security.txt
+
+Information Security signs `security.txt` (RFC 9116) with a one-year `Expires:`. The reference copy and the key live
+in `security-txt/`; every application serves the file at `public/.well-known/security.txt`.
+
+**Monitoring.** The `security.txt` workflow runs every Monday: each site in its `SITES` list must serve the reference
+byte for byte, as `text/plain; charset=utf-8`, and the reference must be correctly signed and expire in more than 60
+days. Problems are reported in a single "security.txt check failed" issue, closed once everything is back in order.
+
+**Renewal.** When the re-signed file arrives, replace `security-txt/security.txt` (pull request), then:
+
+```bash
+SECURITY_TXT_DRY_RUN=1 scripts/security-txt-sync.sh security-txt/security.txt security-txt/enabel-security-pgp.asc
+scripts/security-txt-sync.sh security-txt/security.txt security-txt/enabel-security-pgp.asc  # one pull request per repository
+```
+
+The script checks the signature against the key, refuses an expired file, and replaces the file byte for byte through
+the GitHub API in each repository that already serves one (branch `chore/security-txt-<expiry date>`).
+
+**New application.** Add the file by hand once (with the Upsun rule setting `charset=utf-8`), and its URL to `SITES`;
+the renewals then include it.
+
 ### Development
 
 Docker only.

@@ -1,0 +1,2 @@
+security-txt/security.txt -text
+tests/fixtures/security-txt/security.txt -text
