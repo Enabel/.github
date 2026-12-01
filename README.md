@@ -93,6 +93,20 @@ Callers use `@v1`.
   (`git tag -f v1 && git push -f origin v1`)
 - breaking change: `v2.0.0`; Renovate offers the upgrade in projects
 
+## Renewing security.txt
+
+Information Security signs `security.txt` (RFC 9116) with a one-year `Expires:`; every application serves a copy at
+`public/.well-known/security.txt`. When the re-signed file arrives:
+
+```bash
+SECURITY_TXT_DRY_RUN=1 scripts/security-txt-sync.sh security.txt enabel-security-pgp.asc  # check, list the repositories
+scripts/security-txt-sync.sh security.txt enabel-security-pgp.asc                         # one pull request per repository
+```
+
+The script checks the signature against the key, refuses an expired file, and replaces the file byte for byte through
+the GitHub API in each repository that already serves one (branch `chore/security-txt-<expiry date>`). A new
+application gets the file by hand once; the renewals then include it.
+
 ### Development
 
 Docker only.
