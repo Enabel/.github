@@ -12,22 +12,18 @@
 #   SECURITY_TXT_ORG      GitHub organisation (default: Enabel)
 #   SECURITY_TXT_DRY_RUN  1 = print what would be done, write nothing
 #   SECURITY_TXT_NOW      current time, as a date (tests only; default: now)
-#   GH                    gh command (default: gh)
 set -euo pipefail
 
 file=${1:-}
 key=${2:-}
 org=${SECURITY_TXT_ORG:-Enabel}
 dry_run=${SECURITY_TXT_DRY_RUN:-0}
-read -ra gh_cmd <<<"${GH:-gh}"
 target=public/.well-known/security.txt
 
 error() {
     echo "::error::$*" >&2
     exit 1
 }
-
-gh() { "${gh_cmd[@]}" "$@"; }
 
 [ -n "$file" ] || error "security.txt missing (usage: security-txt-sync.sh <security.txt> [key.asc])"
 [ -f "$file" ] || error "File not found: $file"

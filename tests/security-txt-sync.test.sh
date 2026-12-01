@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tests for scripts/security-txt-sync.sh. Run through `make test`.
-# gh is replaced by tests/fixtures/security-txt/gh-stub.sh: nothing reaches GitHub.
+# gh is tests/fixtures/security-txt/gh-stub.sh, first in PATH: nothing reaches GitHub.
 set -u
 
 cd "$(dirname "$0")/.." || exit 1
@@ -16,7 +16,9 @@ status=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-export GH="bash $FIXTURES/gh-stub.sh"
+mkdir "$tmp/bin"
+ln -s "$PWD/$FIXTURES/gh-stub.sh" "$tmp/bin/gh"
+export PATH="$tmp/bin:$PATH"
 export STUB_LOG=$tmp/gh.log
 STUB_BLOB=$(git hash-object --no-filters "$SIGNED")
 export STUB_BLOB
