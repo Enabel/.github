@@ -8,9 +8,9 @@ Send the details to **cyber@enabel.be**, in English, French or Dutch. Please do 
 request or discussion for a security problem.
 
 To encrypt your report, use the Enabel Information Security key
-([enabel-security-pgp.asc](https://www.enabel.be/.well-known/enabel-security-pgp.asc)), fingerprint
+([enabel-security-pgp.asc](https://open.enabel.be/.well-known/enabel-security-pgp.asc)), fingerprint
 `DCEC B137 A492 9AD9 CB5C  ACE8 65F0 408C 285E 4B17`. The same contact is published in the signed
-[security.txt](https://www.enabel.be/.well-known/security.txt) of each Enabel website.
+[security.txt](https://open.enabel.be/.well-known/security.txt).
 
 Include what you can of:
 
